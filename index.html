@@ -335,6 +335,157 @@ textarea {
  }
  
  
+/* =================================
+   INTERACTIVE VISUAL ARTS ACTIVITIES
+================================= */
+
+.activity-game {
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        #F1E9F1,
+        #E8EEF5,
+        #E7F1E9
+    );
+    box-shadow: 0 5px 15px rgba(70, 85, 75, 0.10);
+    margin-top: 20px;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.game-tag {
+    background: #FFFFFF;
+    color: #526D5C;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.game-progress {
+    background: rgba(255,255,255,0.8);
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0 22px;
+}
+
+.game-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        #A3B18A,
+        #9DB9AE,
+        #B9A8CA
+    );
+    transition: width 0.3s ease;
+}
+
+.game-question {
+    background: rgba(255,255,255,0.85);
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 17px;
+}
+
+.game-question h3 {
+    font-size: 16px;
+    color: #344E41;
+    line-height: 1.5;
+}
+
+.game-option {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid #E2E5DF;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 9px 0;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #46554A;
+    font-size: 14px;
+}
+
+.game-option:hover {
+    background: #EEF3EA;
+    border-color: #A3B18A;
+}
+
+.game-option input {
+    margin-right: 9px;
+    accent-color: #718F78;
+}
+
+.game-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.game-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.submit-game {
+    background: #718F78;
+    color: white;
+}
+
+.reset-game {
+    background: #FFFFFF;
+    color: #526D5C;
+}
+
+.game-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.game-result {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    text-align: center;
+    color: #344E41;
+}
+
+.game-result h2 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+    .activity-game {
+        padding: 15px;
+    }
+
+    .game-question {
+        padding: 13px;
+    }
+
+    .game-btn {
+        flex: 1;
+    }
+ }
+ 
         
 </style>
 </head>
@@ -502,6 +653,436 @@ Visual Arts<p>
 
 <script>
 
+/* =================================
+   ACTIVITY QUESTIONS AND ANSWERS
+================================= */
+
+const activityData = {
+
+    Activity1: {
+        topic: "Current Trends in Visual Arts",
+        questions: [
+            {
+                question: "Which trend involves creating artworks using tablets and computers?",
+                options: ["Digital Art", "Minimalist Art", "Eco-Friendly Art", "Mixed Media Art"],
+                answer: 0
+            },
+            {
+                question: "Which art trend combines different materials such as paper, paint, and fabric?",
+                options: ["Digital Art", "Mixed Media Art", "3D Art", "Minimalist Art"],
+                answer: 1
+            },
+            {
+                question: "Which trend uses simple shapes, colors, and designs?",
+                options: ["Eco-Friendly Art", "3D Art", "Minimalist Art", "Mixed Media Art"],
+                answer: 2
+            },
+            {
+                question: "Which trend involves creating three-dimensional animated characters?",
+                options: ["Digital Photography", "Minimalist Art", "Eco-Friendly Art", "3D Art and Animation"],
+                answer: 3
+            },
+            {
+                question: "Which art trend uses recycled and environmentally friendly materials?",
+                options: ["Eco-Friendly Art", "Digital Art", "3D Art", "Minimalist Art"],
+                answer: 0
+            }
+        ]
+    },
+
+    Activity2: {
+        topic: "Skills Needed in the Visual Arts Sector",
+        questions: [
+            {
+                question: "Which skill helps artists develop original ideas?",
+                options: ["Time Management", "Creativity", "Communication", "Memorization"],
+                answer: 1
+            },
+            {
+                question: "Which skill helps artists understand shapes, lines, and proportions?",
+                options: ["Drawing Skills", "Problem-Solving", "Communication", "Time Management"],
+                answer: 0
+            },
+            {
+                question: "An artist needs to finish a project before the deadline. What skill is needed?",
+                options: ["Creativity", "Color Knowledge", "Time Management", "Drawing Skills"],
+                answer: 2
+            },
+            {
+                question: "Which skill helps artists understand the needs of their clients?",
+                options: ["Drawing Skills", "Digital Skills", "Color Knowledge", "Communication"],
+                answer: 3
+            },
+            {
+                question: "An artist finds a way to improve a difficult design. What skill is being used?",
+                options: ["Problem-Solving", "Memorization", "Time Management", "Color Knowledge"],
+                answer: 0
+            }
+        ]
+    },
+
+    Activity3: {
+        topic: "Tools and Equipment",
+        questions: [
+            {
+                question: "Which traditional tool is used to remove unwanted pencil marks?",
+                options: ["Ruler", "Eraser", "Paintbrush", "Canvas"],
+                answer: 1
+            },
+            {
+                question: "Which tool is used to apply paint to a canvas?",
+                options: ["Stylus Pen", "Ruler", "Paintbrush", "Graphics Tablet"],
+                answer: 2
+            },
+            {
+                question: "Which digital tool allows artists to draw using a stylus?",
+                options: ["Graphics Tablet", "Eraser", "Canvas", "Paintbrush"],
+                answer: 0
+            },
+            {
+                question: "What is used to create straight lines and accurate measurements?",
+                options: ["Camera", "Paint", "Stylus Pen", "Ruler"],
+                answer: 3
+            },
+            {
+                question: "Which tool is used to create and edit digital artworks?",
+                options: ["Paintbrush", "Digital Art Software", "Pencil", "Paper"],
+                answer: 1
+            }
+        ]
+    },
+
+    Activity4: {
+        topic: "Choosing the Right Art Tool",
+        questions: [
+            {
+                question: "You want to draw a sketch on paper. Which tool should you use?",
+                options: ["Camera", "Computer", "Pencil", "Stylus Pen"],
+                answer: 2
+            },
+            {
+                question: "You want to create a digital illustration. Which equipment is appropriate?",
+                options: ["Graphics Tablet", "Paintbrush", "Ruler", "Eraser"],
+                answer: 0
+            },
+            {
+                question: "You are painting a landscape on canvas. What should you use?",
+                options: ["Camera", "Paintbrush", "Computer", "Stylus Pen"],
+                answer: 1
+            },
+            {
+                question: "You need to measure and draw a straight line. Which tool is best?",
+                options: ["Paint", "Eraser", "Camera", "Ruler"],
+                answer: 3
+            },
+            {
+                question: "You need to capture pictures during an event. What should you use?",
+                options: ["Camera", "Ruler", "Pencil", "Graphics Tablet"],
+                answer: 0
+            }
+        ]
+    },
+
+    Activity5: {
+        topic: "Career Opportunities in Visual Arts",
+        questions: [
+            {
+                question: "Who creates logos, posters, and advertisements?",
+                options: ["Photographer", "Graphic Designer", "Painter", "Animator"],
+                answer: 1
+            },
+            {
+                question: "Who creates drawings for books and magazines?",
+                options: ["Interior Designer", "Video Editor", "Illustrator", "Photographer"],
+                answer: 2
+            },
+            {
+                question: "Who captures photographs for events and publications?",
+                options: ["Photographer", "Animator", "Painter", "Graphic Designer"],
+                answer: 0
+            },
+            {
+                question: "Who creates moving images and animated characters?",
+                options: ["Painter", "Illustrator", "Interior Designer", "Animator"],
+                answer: 3
+            },
+            {
+                question: "Who plans and designs indoor spaces?",
+                options: ["Video Editor", "Interior Designer", "Photographer", "Animator"],
+                answer: 1
+            }
+        ]
+    },
+
+    Activity6: {
+        topic: "Business Opportunities in Visual Arts",
+        questions: [
+            {
+                question: "You want to start a business creating customized logos. What service should you offer?",
+                options: ["Graphic Design Services", "Vehicle Repair", "Food Delivery", "Farming"],
+                answer: 0
+            },
+            {
+                question: "You want to sell handmade paintings. What business opportunity is this?",
+                options: ["Photography Services", "Selling Handmade Artworks", "Computer Repair", "Transportation"],
+                answer: 1
+            },
+            {
+                question: "Who are the target customers of a personalized invitation business?",
+                options: ["Only Mechanics", "Only Farmers", "People organizing events", "Only Drivers"],
+                answer: 2
+            },
+            {
+                question: "Which tool is useful for a digital illustration business?",
+                options: ["Cooking Pan", "Hammer", "Measuring Tape", "Graphics Tablet"],
+                answer: 3
+            },
+            {
+                question: "Which is a good way to promote an art business?",
+                options: ["Posting product samples online", "Hiding all products", "Avoiding customers", "Not showing your work"],
+                answer: 0
+            }
+        ]
+    },
+
+    Activity7: {
+        topic: "Traditional Art vs Digital Art",
+        questions: [
+            {
+                question: "Which materials are commonly used in traditional art?",
+                options: ["Only Computer Programs", "Pencils and Paints", "Only Digital Files", "Computer Code"],
+                answer: 1
+            },
+            {
+                question: "Which equipment is commonly used in digital art?",
+                options: ["Canvas Only", "Paintbrush Only", "Computer or Graphics Tablet", "Paper Only"],
+                answer: 2
+            },
+            {
+                question: "What is one similarity between traditional and digital art?",
+                options: ["Both require creativity", "Both only use computers", "Both only use paint", "Both require the same tools"],
+                answer: 0
+            },
+            {
+                question: "Which type of art is usually created using physical materials?",
+                options: ["Digital Art", "3D Computer Animation", "Digital Illustration", "Traditional Art"],
+                answer: 3
+            },
+            {
+                question: "Which statement about traditional and digital art is correct?",
+                options: ["Digital art cannot be creative", "Both can be used to express ideas", "Traditional art has no tools", "Digital art cannot use colors"],
+                answer: 1
+            }
+        ]
+    }
+
+};
+
+
+/* =================================
+   GENERATE INTERACTIVE ACTIVITIES
+================================= */
+
+function renderActivity(id, data) {
+
+    const questionsHTML = data.questions.map((q, index) => {
+
+        const optionsHTML = q.options.map((option, optionIndex) => `
+            <label class="game-option">
+                <input
+                    type="radio"
+                    name="${id}_q${index}"
+                    value="${optionIndex}"
+                >
+                ${String.fromCharCode(65 + optionIndex)}. ${option}
+            </label>
+        `).join("");
+
+        return `
+            <div class="game-question">
+                <h3>${index + 1}. ${q.question}</h3>
+                ${optionsHTML}
+            </div>
+        `;
+
+    }).join("");
+
+    return `
+        <div class="activity-game">
+
+            <div class="game-header">
+                <div>
+                    <h2>${id.replace("Activity", "Activity ")}</h2>
+                    <p><b>Topic:</b> ${data.topic}</p>
+                </div>
+
+                <span class="game-tag">🎮 MINI GAME</span>
+            </div>
+
+            <p><b>Instructions:</b> Read each question carefully and choose the correct answer.</p>
+
+            <div>
+                <p id="${id}_progressText">
+                    Progress: 0/${data.questions.length} answered
+                </p>
+
+                <div class="game-progress">
+                    <div
+                        class="game-progress-bar"
+                        id="${id}_progressBar">
+                    </div>
+                </div>
+            </div>
+
+            <form id="${id}_form"
+                onchange="updateActivityProgress('${id}')">
+
+                ${questionsHTML}
+
+                <div class="game-buttons">
+
+                    <button
+                        type="button"
+                        class="game-btn submit-game"
+                        onclick="checkActivity('${id}')">
+                        ✓ Submit Answers
+                    </button>
+
+                    <button
+                        type="button"
+                        class="game-btn reset-game"
+                        onclick="resetActivity('${id}')">
+                        ↻ Try Again
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div class="game-result" id="${id}_result"></div>
+
+        </div>
+    `;
+}
+
+
+/* =================================
+   UPDATE QUESTION PROGRESS
+================================= */
+
+function updateActivityProgress(id) {
+
+    const total = activityData[id].questions.length;
+    const form = document.getElementById(id + "_form");
+
+    if (!form) return;
+
+    const answered = form.querySelectorAll(
+        'input[type="radio"]:checked'
+    ).length;
+
+    const percentage = (answered / total) * 100;
+
+    document.getElementById(id + "_progressText").textContent =
+        "Progress: " + answered + "/" + total + " answered";
+
+    document.getElementById(id + "_progressBar").style.width =
+        percentage + "%";
+}
+
+
+/* =================================
+   CHECK ANSWERS AND SHOW SCORE
+================================= */
+
+function checkActivity(id) {
+
+    const questions = activityData[id].questions;
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach((q, index) => {
+
+        const selected = document.querySelector(
+            'input[name="' + id + '_q' + index + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (Number(selected.value) === q.answer) {
+            score++;
+        }
+
+    });
+
+    if (unanswered > 0) {
+        alert("Please answer all " + questions.length +
+              " questions before submitting!");
+        return;
+    }
+
+    const percentage = Math.round(
+        (score / questions.length) * 100
+    );
+
+    let message = "";
+
+    if (score === questions.length) {
+        message = "Perfect score! Excellent work!";
+    } else if (score >= 4) {
+        message = "Great job! Keep up the good work!";
+    } else if (score >= 3) {
+        message = "Good effort! Keep practicing!";
+    } else {
+        message = "Keep learning! You can try again!";
+    }
+
+    const result = document.getElementById(id + "_result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <p>🏆 ACTIVITY COMPLETED!</p>
+
+        <h2>${score} / ${questions.length}</h2>
+
+        <h3>${percentage}%</h3>
+
+        <p><b>${message}</b></p>
+        <p>You have completed ${id.replace("Activity", "Activity ")}.</p>
+    `;
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =================================
+   RESET ACTIVITY
+================================= */
+
+function resetActivity(id) {
+
+    const form = document.getElementById(id + "_form");
+
+    if (!form) return;
+
+    form.reset();
+
+    document.getElementById(id + "_result").style.display =
+        "none";
+
+    document.getElementById(id + "_result").innerHTML = "";
+
+    updateActivityProgress(id);
+
+                          }
+                          
+
+ 
 function loadPage(page) {
 
 const content = document.getElementById('content');
@@ -803,189 +1384,24 @@ Assessments: `
     
     `,
 
-    
-Activity1: `
-<h2>Activity 1: Identify the Art Trends</h2>
-<p>Choose the correct visual arts trend for each description.</p>
+   
+    Activity1: renderActivity("Activity1", activityData.Activity1),
 
-<form class="activity-card"
-onsubmit="gradeActivity('trend',[
-'Digital Art','Mixed Media Art',
-'Minimalist Art','3D Art and Animation',
-'Eco-Friendly Art']); return false;">
+    Activity2: renderActivity("Activity2", activityData.Activity2),
 
-${[
-'Creating illustrations using a tablet.',
-'Combining recycled paper, paint, and fabric.',
-'Using simple shapes and limited colors.',
-'Creating three-dimensional animated characters.',
-'Using recycled materials for artwork.'
-].map((q,i)=>`
-<p><b>${i+1}. ${q}</b></p>
-<select id="trend${i}" required>
-<option value="">Select your answer</option>
-${['Digital Art','Mixed Media Art',
-'Minimalist Art','3D Art and Animation',
-'Eco-Friendly Art'].map(a=>`<option>${a}</option>`).join('')}
-</select>
-`).join('')}
+    Activity3: renderActivity("Activity3", activityData.Activity3),
 
-<button type="submit">Check Answers</button>
-<div id="trendresult"></div>
-</form>
-`,
- 
-Activity2: `
-<h2>Activity 2: My Creative Skills</h2>
-<p>Write five skills that are important in the visual arts sector.
-Explain how each skill helps an artist.</p>
+    Activity4: renderActivity("Activity4", activityData.Activity4),
 
-<form class="activity-card"
-onsubmit="return submitActivity(event,'skillResult')">
+    Activity5: renderActivity("Activity5", activityData.Activity5),
 
-${[1,2,3,4,5].map(i=>`
-<label><b>Skill ${i}</b>
-<input type="text" required placeholder="Enter a skill">
-</label>
-<label>Explanation
-<textarea required placeholder="How does this skill help an artist?"></textarea>
-</label>
-`).join('')}
+    Activity6: renderActivity("Activity6", activityData.Activity6),
 
-<button type="submit">Submit Activity</button>
-<div id="skillResult"></div>
-</form>
-`,
- 
-Activity3: `
-<h2>Activity 3: Art Tools Identification</h2>
-<p>Identify five traditional and five digital art tools.
-Explain their uses.</p>
+    Activity7: renderActivity("Activity7", activityData.Activity7),
 
-<form class="activity-card"
-onsubmit="return submitActivity(event,'toolsResult')">
-
-${Array.from({length:10},(_,i)=>`
-<label><b>${i<5?'Traditional':'Digital'} Tool ${i%5+1}</b>
-<input type="text" required placeholder="Tool name">
-<textarea required placeholder="Explain its purpose"></textarea>
-</label>
-`).join('')}
-
-<button type="submit">Submit Activity</button>
-<div id="toolsResult"></div>
-</form>
-`,
- 
-  
-Activity4: `
-<h2>Activity 4: Choose the Right Tool</h2>
-<p>Select the most appropriate tool for each task.</p>
-
-<form class="activity-card"
-onsubmit="gradeActivity('tool',[
-'Pencil','Graphics Tablet','Paintbrush',
-'Ruler','Camera']); return false;">
-
-${[
-'Drawing a sketch on paper.',
-'Creating a digital illustration.',
-'Painting a landscape on canvas.',
-'Measuring a straight line.',
-'Capturing pictures of an event.'
-].map((q,i)=>`
-<p><b>${i+1}. ${q}</b></p>
-<select id="tool${i}" required>
-<option value="">Select a tool</option>
-${['Pencil','Graphics Tablet','Paintbrush',
-'Ruler','Camera'].map(a=>`<option>${a}</option>`).join('')}
-</select>
-`).join('')}
-
-<button type="submit">Check Answers</button>
-<div id="toolresult"></div>
-</form>
-`,
  
 
-Activity5: `
-<h2>Activity 5: Explore Visual Arts Careers</h2>
-<p>Choose three careers in the visual arts sector.
-Provide the information requested.</p>
 
-<form class="activity-card"
-onsubmit="return submitActivity(event,'careerResult')">
-
-${[1,2,3].map(i=>`
-<h3>Career ${i}</h3>
-<input type="text" required placeholder="Career name">
-<textarea required placeholder="Describe the job"></textarea>
-<textarea required placeholder="Skills needed"></textarea>
-<textarea required placeholder="Tools and equipment used"></textarea>
-`).join('')}
-
-<button type="submit">Submit Activity</button>
-<div id="careerResult"></div>
-</form>
-`,
- 
-    
-Activity6: `
-<h2>Activity 6: Design Your Own Business</h2>
-<p>Imagine starting your own visual arts business.
-Complete your business plan.</p>
-
-<form class="activity-card"
-onsubmit="return submitActivity(event,'businessResult')">
-
-<label>1. Business Name
-<input type="text" required></label>
-
-<label>2. Products or Services
-<textarea required></textarea></label>
-
-<label>3. Target Customers
-<textarea required></textarea></label>
-
-<label>4. Art Skills and Tools Needed
-<textarea required></textarea></label>
-
-<label>5. How Will You Promote Your Business?
-<textarea required></textarea></label>
-
-<button type="submit">Submit Business Plan</button>
-<div id="businessResult"></div>
-</form>
-`,
- 
-
-    
-Activity7: `
-<h2>Activity 7: Traditional vs Digital Art</h2>
-<p>Compare traditional art and digital art.
-Write three differences and two similarities.</p>
-
-<form class="activity-card"
-onsubmit="return submitActivity(event,'compareResult')">
-
-<h3>Differences</h3>
-${[1,2,3].map(i=>`
-<label>Difference ${i}
-<textarea required></textarea>
-</label>
-`).join('')}
-
-<h3>Similarities</h3>
-${[1,2].map(i=>`
-<label>Similarity ${i}
-<textarea required></textarea>
-</label>
-`).join('')}
-
-<button type="submit">Submit Activity</button>
-<div id="compareResult"></div>
-</form>
-`,
  
 
 Member1: `
